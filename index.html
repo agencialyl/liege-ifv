@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imersão Fórmula de Vendas | Liége Salazar</title>
+  <meta name="description" content="Em 2 dias de imersão prática, você sai com as etapas, frases e decisões da sua venda prontas.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #FAFAFA;
+      color: #1a1a1a;
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      padding: 18px 0 14px;
+      text-align: center;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .header-logo { height: 44px; margin: 0 auto 8px; }
+    .header-meta {
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* ── HERO ── */
+    .hero { padding: 32px 0 28px; }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #000;
+      margin-bottom: 20px;
+    }
+    .hero .cta-btn { margin-top: 20px; }
+
+    /* ── VSL 9:16 ── */
+    .vsl-container {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      background: #111;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vsl-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .play-btn {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-btn::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 12px 0 12px 22px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 4px;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      background: #8B2252;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+    .cta-btn:hover { background: #7a1e48; }
+
+    /* ── PRICE BLOCK ── */
+    .price-block { padding: 28px 0 36px; }
+    .price-block .cta-btn { margin-bottom: 16px; }
+    .price-row {
+      text-align: center;
+    }
+    .price-old {
+      font-size: 15px;
+      color: #888;
+      text-decoration: line-through;
+    }
+    .price-current {
+      font-size: 32px;
+      font-weight: 800;
+      color: #000;
+      display: block;
+      margin: 4px 0 6px;
+    }
+    .price-label {
+      font-size: 13px;
+      color: #8B2252;
+      font-weight: 600;
+    }
+    .price-sold {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e8e8e8;
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #8B2252;
+      border-radius: 3px;
+      width: 60%;
+    }
+
+    /* ── CTA PROGRESS (under buttons) ── */
+    .cta-progress {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .cta-progress .progress-bar { margin-top: 0; }
+    .cta-progress .cta-progress-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    .cta-lot-price {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-top: 8px;
+    }
+    .cta-lot-price s { color: #aaa; font-weight: 400; }
+    .cta-lot-price strong { color: #8B2252; font-size: 22px; font-weight: 800; }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #000;
+      margin-bottom: 20px;
+    }
+    .section-label {
+      font-size: 13px;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* ── SCHEDULE ── */
+    .schedule { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .day-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #8B2252;
+      display: inline-block;
+    }
+    .agenda { list-style: none; margin-bottom: 28px; }
+    .agenda li {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .agenda li:last-child { border-bottom: none; }
+    .agenda-time {
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+      width: 52px;
+    }
+    .agenda-title { color: #444; }
+    .agenda li.is-break .agenda-time { color: #aaa; }
+    .agenda li.is-break .agenda-title { color: #aaa; font-style: italic; }
+    .schedule-note {
+      font-size: 13px;
+      color: #888;
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* ── PROOF ── */
+    .proof { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .proof-text {
+      font-size: 17px;
+      color: #444;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    .proof-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .proof-stats {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+    .proof-stats span { font-weight: 600; color: #000; }
+
+    /* ── TIMER ── */
+    .timer-section { padding: 36px 0; border-top: 1px solid #e8e8e8; text-align: center; display: none; }
+    .timer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .timer-unit { text-align: center; }
+    .timer-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .testimonial-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .testimonial-item:last-child { border-bottom: none; }
+    .testimonial-avatar-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+    .testimonial-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .testimonial-play {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 28px;
+      height: 28px;
+      background: #8B2252;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FAFAFA;
+      box-shadow: 0 2px 6px rgba(139,34,82,0.4);
+    }
+    .testimonial-play::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 5px 0 5px 9px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 2px;
+    }
+    .testimonial-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: #000;
+      margin-bottom: 2px;
+    }
+    .testimonial-result {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .testimonial-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8B2252;
+    }
+    .testimonial-watch::before {
+      content: '▶';
+      font-size: 10px;
+    }
+    .testimonial-item:hover .testimonial-watch { text-decoration: underline; }
+    .testimonial-item { cursor: pointer; }
+
+    /* ── OBJECTION ── */
+    .objection { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .objection-story {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .objection-story strong { color: #000; }
+    .objection-prints {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .objection-print-placeholder {
+      aspect-ratio: 9 / 16;
+      background: #eee;
+      border-radius: 4px;
+      border: 1px dashed #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* ── CTA SIMPLE ── */
+    .cta-simple { padding: 28px 0 36px; border-top: 1px solid #e8e8e8; text-align: center; }
+
+    /* ── BIO ── */
+    .bio { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .bio-photo {
+      width: 100%;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    .bio-photo--desktop { display: none; }
+    .bio-text {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .bio-metrics {
+      list-style: none;
+    }
+    .bio-metrics li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 15px;
+      color: #444;
+    }
+    .bio-metrics li:last-child { border-bottom: none; }
+    .bio-metrics strong { color: #000; }
+
+    @media (min-width: 768px) {
+      .bio .wrap { display: flex; align-items: stretch; gap: 32px; }
+      .bio-photo--mobile { display: none; }
+      .bio-photo--desktop {
+        display: block;
+        width: 220px;
+        align-self: stretch;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 4px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      .bio-content { flex: 1; min-width: 0; }
+    }
+
+    /* ── FAQ ── */
+    .faq { padding: 36px 0; border-top: 1px solid #e8e8e8; }
+    .faq-item {
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: #000;
+      gap: 12px;
+    }
+    .faq-icon {
+      font-size: 20px;
+      color: #888;
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 200ms ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p {
+      padding: 0 0 16px;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    /* ── SCREENSHOT CAROUSEL ── */
+    .screenshots { padding: 36px 0; border-top: 1px solid #e8e8e8; overflow: hidden; }
+    .carousel-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 16px 16px;
+      margin: 20px -16px 0;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .screenshot-card {
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e8e8e8;
+      background: #f5f5f5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @media (min-width: 768px) {
+      .screenshot-card { flex: 0 0 360px; }
+      .carousel-track { padding: 4px 24px 16px; margin: 20px -24px 0; }
+    }
+
+    /* ── CAROUSEL CONTROLS ── */
+    .carousel-wrapper { position: relative; }
+    .carousel-arrow { display: none; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: background 200ms, transform 200ms;
+      border: none;
+      padding: 0;
+    }
+    .carousel-dot.active {
+      background: #8B2252;
+      transform: scale(1.25);
+    }
+    @media (min-width: 768px) {
+      .carousel-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        background: rgba(255,255,255,0.9);
+        border: 1px solid #e0e0e0;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 2;
+        font-size: 16px;
+        color: #444;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        transition: background 150ms, box-shadow 150ms;
+      }
+      .carousel-arrow:hover { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+      .carousel-arrow.prev { left: -14px; }
+      .carousel-arrow.next { right: -14px; }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid #e8e8e8;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    .footer .cta-btn { margin-bottom: 16px; }
+    .footer-whatsapp {
+      font-size: 14px;
+      color: #8B2252;
+      font-weight: 600;
+    }
+    .footer-whatsapp:hover { text-decoration: underline; }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 768px) {
+      .wrap { max-width: 720px; padding: 0 24px; }
+      .hero h1 { font-size: 38px; }
+      .section-title { font-size: 26px; }
+      .timer-number { font-size: 56px; }
+      .timer-grid { gap: 40px; }
+      .vsl-container { max-width: 380px; }
+    }
+
+    /* ── VIDEO MODAL (compact 9:16) ── */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .video-modal.is-open { display: flex; }
+    .video-modal-inner {
+      position: relative;
+      width: 280px;
+      max-height: 80vh;
+      aspect-ratio: 9 / 16;
+    }
+    .video-modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: #fff;
+      font-size: 28px;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .video-modal video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SECTION 1 — HEADER -->
+<header class="header">
+  <div class="wrap">
+    <img src="./assets/logo-imersao.webp" alt="Imersão Fórmula de Vendas" class="header-logo">
+    <p class="header-meta">Ao Vivo no Zoom &bull; 11 e 12 de abril &bull; 9h30 às 17h30</p>
+  </div>
+</header>
+
+<!-- SECTION 2 — HERO + VSL -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Vamos montar juntas o seu processo de vendas para fechar 8 em cada 10 clientes</h1>
+
+    <div class="vsl-container" id="videoStage">
+      <iframe
+        src="https://www.youtube.com/embed/AypVl3wmz80?rel=0&modestbranding=1"
+        title="Imersão Fórmula de Vendas — Liége Salazar"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+      ></iframe>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/Rekubsx" class="cta-btn js-checkout-link" target="_blank" rel="noopener">Quero me inscrever</a>
+    <div class="cta-progress">
+      <div class="progress-bar"><div class="progress-fill js-progress-fill"></div></div>
+      <p class="cta-progress-label js-progress-label">60% dos ingressos vendidos no lote atual</p>
+      <p class="cta-lot-price">De <s>R$ 856,44</s> por <strong class="js-current-price">R$ 29,00</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 — SCHEDULE -->
+<section class="schedule">
+  <div class="wrap">
+    <h2 class="section-title">Dois dias para sair com o seu processo de vendas montado</h2>
+
+    <p class="day-title">Dia 01 &mdash; Como vender sem ser chata</p>
+    <ul class="agenda">
+      <li><span class="agenda-time">9h30</span><span class="agenda-title">Liége Salazar: Por que quem presta serviço trava na hora de vender (e como destravar hoje)</span></li>
+      <li><span class="agenda-time">10h30</span><span class="agenda-title">Liége Salazar: Os 2 erros que fazem a cliente sumir depois da proposta</span></li>
+      <li class="is-break"><span class="agenda-time">12h00</span><span class="agenda-title">Pausa para almoço</span></li>
+      <li><span class="agenda-time">13h30</span><span class="agenda-title">Liége Salazar: Funil de atendimento &mdash; como criar conexão sem forçar intimidade</span></li>
+      <li><span class="agenda-time">15h00</span><span class="agenda-title">Liége Salazar: O que dizer ANTES de falar o preço (Método L.E.V.E.)</span></li>
+      <li class="is-break"><span class="agenda-time">16h00</span><span class="agenda-title">Coffee break</span></li>
+      <li><span class="agenda-time">16h30</span><span class="agenda-title">Liége Salazar: Análise de mensagens reais &mdash; onde a venda trava e o que dizer pra destravar</span></li>
+      <li><span class="agenda-time">17h30</span><span class="agenda-title">Encerramento</span></li>
+    </ul>
+
+    <p class="day-title">Dia 02 &mdash; O segredo para fechar sem correr atrás</p>
+    <ul class="agenda">
+      <li><span class="agenda-time">9h30</span><span class="agenda-title">Liége Salazar: Como conduzir a venda como especialista, sem parecer vendedora</span></li>
+      <li><span class="agenda-time">10h30</span><span class="agenda-title">Liége Salazar: Estratégias para apresentar proposta com confiança</span></li>
+      <li class="is-break"><span class="agenda-time">12h00</span><span class="agenda-title">Pausa para almoço</span></li>
+      <li><span class="agenda-time">13h30</span><span class="agenda-title">Liége Salazar: Como responder "vou pensar" sem parecer desesperada</span></li>
+      <li><span class="agenda-time">15h00</span><span class="agenda-title">Liége Salazar: Aplicação direta &mdash; monte o seu script pra serviços como o seu</span></li>
+      <li class="is-break"><span class="agenda-time">16h00</span><span class="agenda-title">Coffee break</span></li>
+      <li><span class="agenda-time">16h30</span><span class="agenda-title">Liége Salazar: Dúvidas ao vivo &mdash; traga o seu caso e ajuste diretamente com a Liége</span></li>
+      <li><span class="agenda-time">17h30</span><span class="agenda-title">Encerramento</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 6 — CTA #2 + PROOF -->
+<section class="proof">
+  <div class="wrap">
+    <h2 class="section-title">Participe da Imersão para aplicar o mesmo método que me fez faturar R$10 milhões em 1 ano vendendo meus serviços</h2>
+
+    <img src="./assets/prova-faturamento.jpg" alt="Faturamento da Liége Salazar" class="proof-img">
+
+    <p class="proof-stats">
+      <span>20 anos vendendo serviços</span> | <span>3.000+ alunas</span>
+    </p>
+
+    <a href="https://pay.kiwify.com.br/Rekubsx" class="cta-btn js-checkout-link" target="_blank" rel="noopener">Quero me inscrever</a>
+    <div class="cta-progress">
+      <div class="progress-bar"><div class="progress-fill js-progress-fill"></div></div>
+      <p class="cta-progress-label js-progress-label">60% dos ingressos vendidos no lote atual</p>
+      <p class="cta-lot-price">De <s>R$ 856,44</s> por <strong class="js-current-price">R$ 29,00</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 — TIMER -->
+<section class="timer-section">
+  <div class="wrap">
+    <span class="section-label">A Imersão começa em</span>
+    <div class="timer-grid">
+      <div class="timer-unit">
+        <div class="timer-number" data-countdown="days">00</div>
+        <div class="timer-label">Dias</div>
+      </div>
+      <div class="timer-unit">
+        <div class="timer-number" data-countdown="hours">00</div>
+        <div class="timer-label">Horas</div>
+      </div>
+      <div class="timer-unit">
+        <div class="timer-number" data-countdown="minutes">00</div>
+        <div class="timer-label">Minutos</div>
+      </div>
+      <div class="timer-unit">
+        <div class="timer-number" data-countdown="seconds">00</div>
+        <div class="timer-label">Segundos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 — TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap">
+    <h2 class="section-title">Quem ajusta a forma de vender para de depender de sorte</h2>
+
+
+    <div class="testimonial-item" role="button" tabindex="0" data-video-src="./assets/testimonials/sabrina.mov" data-video-poster="./assets/sabrina.png">
+      <div class="testimonial-avatar-wrap">
+        <img src="./assets/sabrina.png" alt="Sabrina Toscano" class="testimonial-avatar">
+        <span class="testimonial-play"></span>
+      </div>
+      <div>
+        <p class="testimonial-name">Sabrina Toscano</p>
+        <p class="testimonial-result">Vendas aumentadas em até 90% em 3 meses.</p>
+        <span class="testimonial-watch">Ver depoimento</span>
+      </div>
+    </div>
+
+    <div class="testimonial-item" role="button" tabindex="0" data-video-src="./assets/testimonials/giovana.mp4" data-video-poster="./assets/giovana.png">
+      <div class="testimonial-avatar-wrap">
+        <img src="./assets/giovana.png" alt="Giovana" class="testimonial-avatar">
+        <span class="testimonial-play"></span>
+      </div>
+      <div>
+        <p class="testimonial-name">Giovana</p>
+        <p class="testimonial-result">No mesmo dia da mentoria, o time de vendas bateu todas as metas.</p>
+        <span class="testimonial-watch">Ver depoimento</span>
+      </div>
+    </div>
+
+    <div class="testimonial-item" role="button" tabindex="0" data-video-src="./assets/testimonials/kariny.mp4" data-video-poster="./assets/kariny.png">
+      <div class="testimonial-avatar-wrap">
+        <img src="./assets/kariny.png" alt="Kariny Macedo" class="testimonial-avatar">
+        <span class="testimonial-play"></span>
+      </div>
+      <div>
+        <p class="testimonial-name">Kariny Macedo</p>
+        <p class="testimonial-result">Triplicou o faturamento: de 1 venda por semana para 4 por dia.</p>
+        <span class="testimonial-watch">Ver depoimento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 — OBJECTION -->
+<section class="objection">
+  <div class="wrap">
+    <h2 class="section-title">"Eu não tenho dom pra vendas, certo? Errado."</h2>
+
+    <p class="objection-story">A Sabrina não tinha dom. Ela tinha vergonha de cobrar. Em 3 meses, <strong>aumentou as vendas em 90%</strong>.</p>
+    <p class="objection-story">A Kariny não tinha dom. Ela fazia 1 venda por semana. Em semanas, estava fazendo <strong>4 por dia</strong>.</p>
+    <p class="objection-story">A Giovana não tinha dom. No mesmo dia em que aplicou o método, <strong>o time dela bateu todas as metas</strong>.</p>
+    <p class="objection-story">Nenhuma delas nasceu vendedora. Elas aprenderam um processo. O mesmo processo que você vai montar comigo em 2 dias.</p>
+    <p class="objection-story"><strong>Essa é a diferença entre quem acha que vender é dom e quem entende que vender é método.</strong></p>
+
+  </div>
+</section>
+
+<!-- SECTION 9b — RESULTADOS REAIS (carrossel) -->
+<section class="screenshots">
+  <div class="wrap">
+    <span class="section-label">Resultados reais</span>
+    <h2 class="section-title">O que acontece quando você aplica o método</h2>
+
+    <div class="carousel-wrapper">
+    <button class="carousel-arrow prev" aria-label="Anterior">&#8249;</button>
+    <button class="carousel-arrow next" aria-label="Próximo">&#8250;</button>
+    <div class="carousel-track">
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-06-16_13-25-47_UTC.jpg" alt="Cris — fechou 34 processos, +R$40k em 1 mês">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-05-20_23-50-08_UTC.jpg" alt="Ex-cética: comprou e mudou. 'Me enganei redondamente.'">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2025-01-02_19-49-40_UTC.jpg" alt="Clínica — de R$12k para R$35k/mês">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-05-11_21-44-33_UTC.jpg" alt="Rosiane Duarte — R$125.000 em 10 dias">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2025-01-13_20-15-35_UTC.jpg" alt="825 mil faturados — vai bater 1 milhão">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2022-05-19_13-02-12_UTC.jpg" alt="João Barcelos — +60% nas vendas em 28 dias">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-05-22_17-01-38_UTC.jpg" alt="Mirna — fechou 80 mil">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-12-21_20-21-28_UTC.jpg" alt="Pet shop — 22 agendamentos imediatos">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2024-12-19_19-14-02_UTC.jpg" alt="Guta Joias — 5 vendas com 1 orientação">
+      </div>
+
+      <div class="screenshot-card">
+        <img src="./assets/screenshots/2023-03-08_00-57-53_UTC.jpg" alt="3 processos de coaching vendidos em 1 dia">
+      </div>
+
+    </div>
+    </div><!-- /carousel-wrapper -->
+    <div class="carousel-dots"></div>
+  </div>
+</section>
+
+<!-- SECTION 10 — CTA #3 -->
+<section class="cta-simple">
+  <div class="wrap">
+    <a href="https://pay.kiwify.com.br/Rekubsx" class="cta-btn js-checkout-link" target="_blank" rel="noopener">Quero me inscrever</a>
+    <div class="cta-progress">
+      <div class="progress-bar"><div class="progress-fill js-progress-fill"></div></div>
+      <p class="cta-progress-label js-progress-label">60% dos ingressos vendidos no lote atual</p>
+      <p class="cta-lot-price">De <s>R$ 856,44</s> por <strong class="js-current-price">R$ 29,00</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 — BIO -->
+<section class="bio">
+  <div class="wrap">
+    <img src="./assets/liege-bio.webp" alt="Liége Salazar" class="bio-photo bio-photo--mobile">
+    <img src="./assets/liege-bio-hd.png" alt="Liége Salazar" class="bio-photo bio-photo--desktop">
+    <div class="bio-content">
+      <span class="section-label">Sobre a Liége</span>
+      <h2 class="section-title">Uma mentora que vende serviço na prática e ensina sem enrolação</h2>
+      <p class="bio-text">Liége Salazar é especialista em venda de serviços. Ajuda profissionais e empreendedoras a conduzir a venda do primeiro contato até o fechamento, com estratégia prática: sem transformar o atendimento em panfletagem e com foco em resultado real.</p>
+
+      <ul class="bio-metrics">
+        <li><strong>20 anos</strong> de experiência com venda de serviços</li>
+        <li><strong>R$10 milhões</strong> faturados em 1 ano com o método que será ensinado</li>
+        <li><strong>Milhares de alunas</strong> aplicando e multiplicando suas vendas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 12 — FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">Últimas dúvidas antes de garantir sua vaga</h2>
+
+    <div class="faq-item open">
+      <button class="faq-trigger" type="button">
+        <span>A Imersão será gravada?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>O evento é gravado, mas o ingresso ao vivo não inclui a gravação automaticamente. Se quiser revisitar o conteúdo depois, poderá adquirir esse acesso no checkout.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-trigger" type="button">
+        <span>É 100% online?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Sim. Ao vivo no Zoom, com espaço para tirar dúvidas diretamente com a Liége.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-trigger" type="button">
+        <span>Preciso ser boa em vendas para participar?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Não. A Imersão foi desenhada pra quem presta serviço e quer conduzir conversas que viram contratos &mdash; sem precisar se transformar em outra pessoa.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-trigger" type="button">
+        <span>Tem certificado?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Sim. Você poderá emitir o certificado após o segundo dia de imersão.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-trigger" type="button">
+        <span>Quando terá outra Imersão Fórmula de Vendas?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>A última edição aconteceu há 6 meses. Ainda não temos data da próxima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 13 — FOOTER -->
+<section class="footer">
+  <div class="wrap">
+    <p class="footer-text">Se você continuar atendendo do jeito antigo, o cliente continua saindo pelo mesmo lugar.</p>
+    <a href="https://pay.kiwify.com.br/Rekubsx" class="cta-btn js-checkout-link" target="_blank" rel="noopener">Quero me inscrever</a>
+    <div class="cta-progress">
+      <div class="progress-bar"><div class="progress-fill js-progress-fill"></div></div>
+      <p class="cta-progress-label js-progress-label">60% dos ingressos vendidos no lote atual</p>
+      <p class="cta-lot-price">De <s>R$ 856,44</s> por <strong class="js-current-price">R$ 29,00</strong></p>
+    </div>
+    <p style="margin-top: 24px;"><a href="https://wa.me/5531971485934?text=Oi%21+Estou+com+uma+d%C3%BAvida+sobre+a+Imers%C3%A3o+F%C3%B3rmula+de+Vendas%2C+pode+me+ajudar%3F" class="footer-whatsapp" id="whatsappLink" target="_blank" rel="noopener">Tem alguma dúvida? Chama a gente no WhatsApp.</a></p>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-inner">
+    <button class="video-modal-close" id="videoModalClose">&times;</button>
+    <video id="testimonialVideo" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
+<script>
+// ── LOT PROGRESSION (espelhado do site oficial) ──
+const lotConfig = {
+  seedAt: "2026-03-12T11:33:43-03:00",
+  seedLotIndex: 0,
+  seedProgress: 65,
+  preLotHoursPerPercent: 2.74,
+  postLotHoursPerPercent: 1,
+  basePrice: 19,
+  priceIncrement: 5,
+  referencePrice: 197,
+  checkoutLinks: [
+    "https://pay.kiwify.com.br/Rekubsx",
+    "https://pay.kiwify.com.br/vjzmdpA",
+    "https://pay.kiwify.com.br/8Hpgfbc",
+    "https://pay.kiwify.com.br/y4ZgFj3",
+    "https://pay.kiwify.com.br/qiLEJY7",
+    "https://pay.kiwify.com.br/M9Cr9fL",
+    "https://pay.kiwify.com.br/hKe5ma2",
+    "https://pay.kiwify.com.br/vFStdyT"
+  ]
+};
+
+const HOUR_IN_MS = 1000 * 60 * 60;
+
+const formatCurrency = (value) =>
+  new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
+
+function getLotState() {
+  const seedTime = new Date(lotConfig.seedAt).getTime();
+  const elapsedMs = Math.max(0, Date.now() - seedTime);
+  const preLotStepMs = lotConfig.preLotHoursPerPercent * HOUR_IN_MS;
+  const postLotStepMs = lotConfig.postLotHoursPerPercent * HOUR_IN_MS;
+  const preLotRemainingUnits = Math.max(0, 100 - lotConfig.seedProgress);
+  const preLotAdvance = Math.floor(elapsedMs / preLotStepMs);
+  let totalProgressUnits;
+
+  if (preLotAdvance < preLotRemainingUnits) {
+    totalProgressUnits = lotConfig.seedProgress + preLotAdvance;
+  } else {
+    const elapsedAfterPreLotMs = Math.max(0, elapsedMs - preLotRemainingUnits * preLotStepMs);
+    totalProgressUnits = 100 + Math.floor(elapsedAfterPreLotMs / postLotStepMs);
+  }
+
+  const maxConfiguredLotIndex = lotConfig.checkoutLinks.length - 1;
+  const maxProgressUnits = Math.max(0, maxConfiguredLotIndex * 100 + 99);
+  const cappedProgressUnits = Math.min(totalProgressUnits, maxProgressUnits);
+  const lotIndex = Math.floor(cappedProgressUnits / 100);
+  const progress = cappedProgressUnits % 100;
+  const currentPrice = lotConfig.basePrice + lotIndex * lotConfig.priceIncrement;
+  const lotLabel = lotIndex === 0 ? "Pré-lote" : `Lote ${lotIndex}`;
+  const checkoutHref = lotConfig.checkoutLinks[lotIndex] ?? lotConfig.checkoutLinks[lotConfig.checkoutLinks.length - 1] ?? "#purchase";
+
+  return { checkoutHref, currentPrice, lotIndex, lotLabel, progress };
+}
+
+function applyLotState() {
+  const state = getLotState();
+
+  document.querySelectorAll(".js-current-price").forEach(el => {
+    el.textContent = formatCurrency(state.currentPrice);
+  });
+  document.querySelectorAll(".js-current-lot-label").forEach(el => {
+    el.textContent = state.lotLabel;
+  });
+  document.querySelectorAll(".js-progress-fill").forEach(el => {
+    el.style.width = `${state.progress}%`;
+  });
+  document.querySelectorAll(".js-progress-label").forEach(el => {
+    el.textContent = `${state.progress}% dos ingressos vendidos no ${state.lotLabel}`;
+  });
+  document.querySelectorAll(".js-checkout-link").forEach(el => {
+    el.setAttribute("href", state.checkoutHref);
+  });
+}
+
+applyLotState();
+
+// ── COUNTDOWN ──
+const EVENT_START = new Date('2026-04-11T09:30:00-03:00').getTime();
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+function updateCountdown() {
+  const diff = Math.max(0, EVENT_START - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const vals = { days: d, hours: h, minutes: m, seconds: s };
+  Object.entries(vals).forEach(([k, v]) => {
+    document.querySelectorAll(`[data-countdown="${k}"]`).forEach(el => {
+      el.textContent = String(v).padStart(2, '0');
+    });
+  });
+  // Mostrar seção só quando faltar menos de 7 dias
+  if (diff > 0 && diff < SEVEN_DAYS_MS) {
+    document.querySelector('.timer-section').style.display = 'block';
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-trigger').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ── VIDEO MODAL ──
+const modal = document.getElementById('videoModal');
+const video = document.getElementById('testimonialVideo');
+const closeBtn = document.getElementById('videoModalClose');
+
+document.querySelectorAll('.testimonial-item[data-video-src]').forEach(item => {
+  item.style.cursor = 'pointer';
+  item.addEventListener('click', () => {
+    const src = item.getAttribute('data-video-src');
+    const poster = item.getAttribute('data-video-poster');
+    if (!src) return;
+    video.src = src;
+    if (poster) video.poster = poster;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    video.play().catch(() => {});
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('is-open');
+  document.body.style.overflow = '';
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
+
+closeBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── INFINITE CAROUSEL ──
+document.querySelectorAll('.carousel-track').forEach(track => {
+  const cards = Array.from(track.querySelectorAll('.screenshot-card'));
+  if (cards.length === 0) return;
+  const total = cards.length;
+
+  // Clone cards for infinite loop
+  cards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+  });
+
+  // Dots
+  const wrapper = track.closest('.carousel-wrapper');
+  const dotsContainer = wrapper ? wrapper.parentElement.querySelector('.carousel-dots') : null;
+  if (dotsContainer) {
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
+      dot.addEventListener('click', () => {
+        const cardWidth = cards[0].offsetWidth + 12;
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = cardWidth * i;
+        requestAnimationFrame(() => { track.style.scrollBehavior = ''; });
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateDots() {
+    if (!dotsContainer) return;
+    const cardWidth = cards[0].offsetWidth + 12;
+    const idx = Math.round(track.scrollLeft / cardWidth) % total;
+    dotsContainer.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === idx);
+    });
+  }
+
+  // Arrows
+  if (wrapper) {
+    wrapper.querySelector('.prev')?.addEventListener('click', () => {
+      const cardWidth = cards[0].offsetWidth + 12;
+      track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    });
+    wrapper.querySelector('.next')?.addEventListener('click', () => {
+      const cardWidth = cards[0].offsetWidth + 12;
+      track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    });
+  }
+
+  // Infinite loop + dot sync
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const cardWidth = cards[0].offsetWidth + 12;
+      const originalWidth = cardWidth * total;
+      if (track.scrollLeft >= originalWidth) {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft -= originalWidth;
+        requestAnimationFrame(() => { track.style.scrollBehavior = ''; });
+      }
+      updateDots();
+      ticking = false;
+    });
+  });
+});
+</script>
+
+</body>
+</html>
